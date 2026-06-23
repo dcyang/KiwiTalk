@@ -11,6 +11,7 @@ import { Input } from '@/ui-common/input';
 import { LoginCard } from './_components/card';
 import { ErrorTip } from '../_components/error-tip';
 import { RefreshLoginContext } from '../../login-refresh';
+import { LoginCredentialsContext } from '../_credentials';
 
 import * as styles from './page.css';
 
@@ -20,6 +21,7 @@ export const LoginListPage = () => {
   const [t] = useTransContext();
   const navigate = useNavigate();
   const refreshLoginState = useContext(RefreshLoginContext);
+  const loginCredentials = useContext(LoginCredentialsContext);
 
   let passwordInput: HTMLInputElement | null = null;
   const [selectedLoginData, setSelectedLoginData] = createSignal<LoginDetailForm | null>(null);
@@ -58,12 +60,11 @@ export const LoginListPage = () => {
       refreshLoginState();
       navigate('/');
     } else if (result.type === 'NeedRegister') {
-      navigate('../device-register', {
-        state: {
-          email: data.email,
-          password: passwordInput.value,
-        },
+      loginCredentials?.setCredentials({
+        email: data.email,
+        password: passwordInput.value,
       });
+      navigate('../device-register');
     } else {
       if (result.forced) setForced(true);
 

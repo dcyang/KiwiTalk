@@ -1,15 +1,17 @@
 import { Trans } from '@jellybrick/solid-i18next';
+import { useContext } from 'solid-js';
 
 import { Button } from '@/ui-common/button';
 
 import * as styles from './page.css';
-import { useLocation, useNavigate } from '@solidjs/router';
+import { useNavigate } from '@solidjs/router';
 import { loginWithResult } from '@/api';
+import { LoginCredentialsContext } from '../_credentials';
 
 export const LoginEndPage = () => {
   const navigate = useNavigate();
-  const location = useLocation<{ email?: string; password?: string; }>();
-  const input = () => location.state;
+  const loginCredentials = useContext(LoginCredentialsContext);
+  const input = () => loginCredentials?.credentials() ?? undefined;
 
   const onStart = async () => {
     const result = await loginWithResult({

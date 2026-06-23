@@ -1,6 +1,6 @@
-import { useLocation, useNavigate } from '@solidjs/router';
+import { useNavigate } from '@solidjs/router';
 import { Trans, useTransContext } from '@jellybrick/solid-i18next';
-import { createSignal, createResource, Show, createEffect } from 'solid-js';
+import { createSignal, createResource, Show, createEffect, useContext } from 'solid-js';
 
 import { Button } from '@/ui-common/button';
 import { registerDevice, requestPasscode } from '@/api';
@@ -9,12 +9,13 @@ import * as styles from './page.css';
 
 import { ErrorTip } from '../_components/error-tip';
 import { Passcode } from './_components/passcode';
+import { LoginCredentialsContext } from '../_credentials';
 
 export const DeviceRegisterPage = () => {
   const [t] = useTransContext();
   const navigate = useNavigate();
-  const location = useLocation<{ email?: string; password?: string; }>();
-  const input = () => location.state;
+  const loginCredentials = useContext(LoginCredentialsContext);
+  const input = () => loginCredentials?.credentials() ?? undefined;
 
   const [type, setType] = createSignal<'permanent' | 'temporary' | null>(null);
   const [passcode, setPasscode] = createSignal<string | null>(null);
@@ -57,12 +58,7 @@ export const DeviceRegisterPage = () => {
 
   createEffect(() => {
     if (deviceResponse()) {
-      navigate('/login/end', {
-        state: {
-          email: input()?.email,
-          password: input()?.password,
-        },
-      });
+      navigate('/login/end');
     }
   });
 

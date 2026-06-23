@@ -5,6 +5,7 @@ import { useTransContext } from '@jellybrick/solid-i18next';
 import { defaultLoginForm } from '@/api';
 import { KiwiBackground } from './_components/kiwi-background';
 import { LoginStepper } from './_components/login-stepper';
+import { LoginCredentials, LoginCredentialsContext } from './_credentials';
 
 import IconLock from './_assets/icons/lock.svg';
 import IconPhoneLock from './_assets/icons/phone-lock.svg';
@@ -20,6 +21,7 @@ export const LoginBasePage = (props: ParentProps) => {
 
   const [loginData] = createResource(async () => defaultLoginForm());
   const [enableBack, setEnableBack] = createSignal(true);
+  const [credentials, setCredentials] = createSignal<LoginCredentials | null>(null);
 
   createEffect(() => {
     if (!isBasePage()) return;
@@ -53,19 +55,21 @@ export const LoginBasePage = (props: ParentProps) => {
   ]);
 
   return (
-    <main class={styles.container}>
-      <KiwiBackground />
-      <section class={styles.contentContainer}>
-        <div class={styles.infoContainer}>
-          <LoginStepper
-            enableBack={enableBack()}
-            steps={steps()}
-            step={step()}
-            onBack={() => navigate(-1)}
-          />
-        </div>
-        {props.children}
-      </section>
-    </main>
+    <LoginCredentialsContext.Provider value={{ credentials, setCredentials }}>
+      <main class={styles.container}>
+        <KiwiBackground />
+        <section class={styles.contentContainer}>
+          <div class={styles.infoContainer}>
+            <LoginStepper
+              enableBack={enableBack()}
+              steps={steps()}
+              step={step()}
+              onBack={() => navigate(-1)}
+            />
+          </div>
+          {props.children}
+        </section>
+      </main>
+    </LoginCredentialsContext.Provider>
   );
 };

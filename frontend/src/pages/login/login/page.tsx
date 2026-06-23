@@ -12,11 +12,13 @@ import { loginWithResult } from '@/api';
 import { useNavigate } from '@solidjs/router';
 import { ErrorTip } from '../_components/error-tip';
 import { RefreshLoginContext } from '../../login-refresh';
+import { LoginCredentialsContext } from '../_credentials';
 
 export const LoginContentPage = () => {
   const [t] = useTransContext();
   const navigate = useNavigate();
   const refreshLoginState = useContext(RefreshLoginContext);
+  const loginCredentials = useContext(LoginCredentialsContext);
 
   let loginInput: HTMLInputElement | null = null;
   let passwordInput: HTMLInputElement | null = null;
@@ -55,12 +57,11 @@ export const LoginContentPage = () => {
       refreshLoginState();
       navigate('/');
     } else if (result.type === 'NeedRegister') {
-      navigate('../device-register', {
-        state: {
-          email: loginInput.value,
-          password: passwordInput.value,
-        },
+      loginCredentials?.setCredentials({
+        email: loginInput.value,
+        password: passwordInput.value,
       });
+      navigate('../device-register');
     } else {
       if (result.forced) setForced(true);
 
