@@ -1,5 +1,5 @@
-import { createSignal } from 'solid-js';
-import { Outlet, useLocation, useNavigate } from '@solidjs/router';
+import { ParentProps, createSignal } from 'solid-js';
+import { useLocation, useNavigate } from '@solidjs/router';
 
 import { KiwiTalkEvent, LogoutReason } from '@/api';
 import { destroy } from '@/api/client/client';
@@ -9,7 +9,7 @@ import { ReadyProvider, EventContext, useSidebar } from './_hooks';
 
 import * as styles from './page.css';
 
-export const MainPage = () => {
+export const MainPage = (props: ParentProps) => {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -60,7 +60,7 @@ export const MainPage = () => {
               onNotificationActive={sidebar.setNotificationActive}
             />
           </div>
-          <Outlet />
+          {props.children}
         </main>
       </ReadyProvider>
     </EventContext.Provider>

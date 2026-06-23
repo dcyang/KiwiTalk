@@ -1,6 +1,6 @@
 import { TransitionGroup } from 'solid-transition-group';
-import { useNavigate, useRouteData } from '@solidjs/router';
-import { Show, createResource, createSignal } from 'solid-js';
+import { useNavigate } from '@solidjs/router';
+import { Show, createResource, createSignal, useContext } from 'solid-js';
 import { Trans, useTransContext } from '@jellybrick/solid-i18next';
 
 import { LoginDetailForm, defaultLoginForm, loginWithResult } from '@/api';
@@ -10,6 +10,7 @@ import { Button } from '@/ui-common/button';
 import { Input } from '@/ui-common/input';
 import { LoginCard } from './_components/card';
 import { ErrorTip } from '../_components/error-tip';
+import { RefreshLoginContext } from '../../login-refresh';
 
 import * as styles from './page.css';
 
@@ -18,7 +19,7 @@ import IconKey from '../_assets/icons/key.svg';
 export const LoginListPage = () => {
   const [t] = useTransContext();
   const navigate = useNavigate();
-  const refreshLoginState = useRouteData<() => () => void>();
+  const refreshLoginState = useContext(RefreshLoginContext);
 
   let passwordInput: HTMLInputElement | null = null;
   const [selectedLoginData, setSelectedLoginData] = createSignal<LoginDetailForm | null>(null);

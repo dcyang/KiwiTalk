@@ -1,11 +1,12 @@
-import { Outlet, useNavigate, useParams } from '@solidjs/router';
+import { ParentProps } from 'solid-js';
+import { useNavigate, useParams } from '@solidjs/router';
 
 import { ChannelList } from './_components/channel-list';
 import { useChannelList } from './_hooks';
 
 import * as styles from './page.css';
 
-export const ChannelListPage = () => {
+export const ChannelListPage = (props: ParentProps) => {
   const navigate = useNavigate();
   const param = useParams();
   const channelList = useChannelList();
@@ -24,7 +25,7 @@ export const ChannelListPage = () => {
           setActiveId={setActiveId}
         />
       </div>
-      <Outlet />
+      {props.children}
     </div>
   );
 };

@@ -1,14 +1,12 @@
-import { Outlet } from '@solidjs/router';
-
 import { FriendList } from './_components/friend-list/friend-list';
 
 import * as styles from './page.css';
 import { useFriendList } from './_hooks';
-import { createResource } from 'solid-js';
+import { ParentProps, createResource } from 'solid-js';
 import { useReady } from '../_hooks';
 import { meProfile } from '@/api';
 
-export const FriendListPage = () => {
+export const FriendListPage = (props: ParentProps) => {
   const isReady = useReady();
 
   const friendList = useFriendList();
@@ -29,7 +27,7 @@ export const FriendListPage = () => {
           all={friendList.all()}
         />
       </div>
-      <Outlet />
+      {props.children}
     </div>
   );
 };

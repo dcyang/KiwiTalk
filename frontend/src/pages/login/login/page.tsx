@@ -7,15 +7,16 @@ import * as styles from './page.css';
 
 import IconUser from '@/assets/icons/user.svg';
 import IconKey from '../_assets/icons/key.svg';
-import { createEffect, createSignal } from 'solid-js';
+import { createEffect, createSignal, useContext } from 'solid-js';
 import { loginWithResult } from '@/api';
-import { useNavigate, useRouteData } from '@solidjs/router';
+import { useNavigate } from '@solidjs/router';
 import { ErrorTip } from '../_components/error-tip';
+import { RefreshLoginContext } from '../../login-refresh';
 
 export const LoginContentPage = () => {
   const [t] = useTransContext();
   const navigate = useNavigate();
-  const refreshLoginState = useRouteData<() => () => void>();
+  const refreshLoginState = useContext(RefreshLoginContext);
 
   let loginInput: HTMLInputElement | null = null;
   let passwordInput: HTMLInputElement | null = null;

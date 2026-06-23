@@ -1,5 +1,5 @@
-import { createEffect, createMemo, createResource, createSignal } from 'solid-js';
-import { Outlet, useLocation, useMatch, useNavigate } from '@solidjs/router';
+import { ParentProps, createEffect, createMemo, createResource, createSignal } from 'solid-js';
+import { useLocation, useMatch, useNavigate } from '@solidjs/router';
 import { useTransContext } from '@jellybrick/solid-i18next';
 
 import { defaultLoginForm } from '@/api';
@@ -12,7 +12,7 @@ import IconLaunch from './_assets/icons/launch.svg';
 
 import * as styles from './page.css';
 
-export const LoginBasePage = () => {
+export const LoginBasePage = (props: ParentProps) => {
   const [t] = useTransContext();
   const location = useLocation();
   const navigate = useNavigate();
@@ -64,7 +64,7 @@ export const LoginBasePage = () => {
             onBack={() => navigate(-1)}
           />
         </div>
-        <Outlet />
+        {props.children}
       </section>
     </main>
   );
