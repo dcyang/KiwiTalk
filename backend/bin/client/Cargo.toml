@@ -21,6 +21,7 @@ kiwi-talk-resource = { path = "../resource" }
 
 tokio = { workspace = true, features = ["rt"] }
 tauri = { workspace = true }
+tauri-plugin-notification = "2"
 anyhow = { workspace = true }
 serde = { workspace = true }
 log = { workspace = true }

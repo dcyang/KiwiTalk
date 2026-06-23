@@ -9,11 +9,7 @@ use std::{
 use anyhow::Context;
 use base64::{engine::general_purpose::STANDARD, Engine};
 use rand::Rng;
-use tauri::{
-    generate_handler,
-    plugin::{Builder, TauriPlugin},
-    PathResolver, Runtime,
-};
+use tauri::{path::PathResolver, Runtime};
 use tokio::{
     fs::{self, File},
     io::AsyncReadExt,
@@ -29,24 +25,35 @@ pub fn get_system_info() -> &'static SystemInfo {
     SYSTEM.get().unwrap()
 }
 
-pub async fn init<R: Runtime>(path_resolver: PathResolver) -> anyhow::Result<TauriPlugin<R>> {
+/// Initialize the global [`SystemInfo`] from the application's path resolver.
+///
+/// The `get_device_*` commands are registered on the application's main
+/// `invoke_handler` (see `kiwi-talk-app`); this only populates shared state.
+pub async fn setup<R: Runtime>(path_resolver: &PathResolver<R>) -> anyhow::Result<()> {
     SYSTEM
-        .set(create_system_info(&path_resolver).await?)
+        .set(create_system_info(path_resolver).await?)
         .expect("Cannot initialize System information");
 
-    Ok(Builder::new("system")
-        .invoke_handler(generate_handler![get_device_locale, get_device_name])
-        .build())
+    Ok(())
 }
 
-#[tauri::command]
-fn get_device_locale() -> String {
-    get_system_info().device.locale.clone()
-}
+pub use commands::{get_device_locale, get_device_name};
 
-#[tauri::command]
-fn get_device_name() -> String {
-    get_system_info().device.name.clone()
+/// Commands live in a child module because `#[tauri::command]` re-exports its
+/// generated helper macro into the parent module; defining a `pub` command in
+/// the crate root would collide with that re-export.
+mod commands {
+    use super::get_system_info;
+
+    #[tauri::command]
+    pub fn get_device_locale() -> String {
+        get_system_info().device.locale.clone()
+    }
+
+    #[tauri::command]
+    pub fn get_device_name() -> String {
+        get_system_info().device.name.clone()
+    }
 }
 
 #[derive(Debug)]
@@ -111,7 +118,9 @@ fn gen_device_uuid() -> DeviceUuid {
     DeviceUuid::new(&random_bytes)
 }
 
-async fn create_system_info(resolver: &PathResolver) -> anyhow::Result<SystemInfo> {
+async fn create_system_info<R: Runtime>(
+    resolver: &PathResolver<R>,
+) -> anyhow::Result<SystemInfo> {
     let device_data_dir = resolver
         .app_data_dir()
         .context("cannot find device data directory")?;

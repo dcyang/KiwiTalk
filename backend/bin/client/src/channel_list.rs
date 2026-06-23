@@ -6,7 +6,7 @@ use kiwi_talk_result::TauriResult;
 use crate::ClientState;
 
 #[tauri::command(async)]
-pub(crate) async fn channel_list(
+pub async fn channel_list(
     client: ClientState<'_>,
 ) -> TauriResult<Vec<(String, ChannelListItem)>> {
     let talk = client.talk()?;
@@ -22,7 +22,7 @@ pub(crate) async fn channel_list(
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 
-pub(crate) struct DisplayUser {
+pub struct DisplayUser {
     id: String,
     nickname: String,
     profile_url: Option<String>,
@@ -40,7 +40,7 @@ impl From<headless_talk::user::DisplayUser> for DisplayUser {
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub(crate) struct ChannelListItem {
+pub struct ChannelListItem {
     channel_type: String,
 
     display_users: Vec<DisplayUser>,
@@ -90,7 +90,7 @@ impl From<ListChannelProfileImage> for ProfileImage {
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub(crate) struct PreviewChat {
+pub struct PreviewChat {
     pub user: Option<DisplayUser>,
 
     pub chat_type: i32,

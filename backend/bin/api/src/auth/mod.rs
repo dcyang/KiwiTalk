@@ -23,12 +23,12 @@ use crate::{
 use self::account::SavedAccount;
 
 #[tauri::command]
-pub(super) fn logon(state: CredentialState) -> bool {
+pub fn logon(state: CredentialState) -> bool {
     state.read().is_some()
 }
 
 #[tauri::command(async)]
-pub(super) async fn default_login_form() -> Result<LoginDetailForm, ()> {
+pub async fn default_login_form() -> Result<LoginDetailForm, ()> {
     Ok(account::read()
         .await
         .map(|data| match data {
@@ -47,7 +47,7 @@ pub(super) async fn default_login_form() -> Result<LoginDetailForm, ()> {
 }
 
 #[tauri::command(async)]
-pub(super) async fn login(
+pub async fn login(
     form: LoginForm,
     forced: bool,
     cred: CredentialState<'_>,
@@ -109,12 +109,12 @@ pub(super) async fn login(
 }
 
 #[tauri::command]
-pub(super) fn logout(cred: CredentialState<'_>) -> bool {
+pub fn logout(cred: CredentialState<'_>) -> bool {
     cred.write().take().is_some()
 }
 
 #[tauri::command(async)]
-pub(super) async fn request_passcode(
+pub async fn request_passcode(
     email: String,
     password: String,
     client: ClientState<'_>,
@@ -133,7 +133,7 @@ pub(super) async fn request_passcode(
 }
 
 #[tauri::command(async)]
-pub(super) async fn register_device(
+pub async fn register_device(
     passcode: String,
     email: String,
     password: String,
@@ -155,12 +155,12 @@ pub(super) async fn register_device(
     .context("register_device request failed")?)
 }
 
-pub(super) fn init(app: &AppHandle<impl Runtime>) {
+pub fn init(app: &AppHandle<impl Runtime>) {
     app.manage(CredentialStateSlot::new(None));
 }
 
 #[tauri::command]
-pub(super) async fn auto_login(
+pub async fn auto_login(
     cred: CredentialState<'_>,
     client: ClientState<'_>,
 ) -> TauriResult<Response<bool>> {

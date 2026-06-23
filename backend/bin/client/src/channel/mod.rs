@@ -15,12 +15,12 @@ use self::normal::NormalChannel;
 #[derive(Debug, Serialize)]
 #[serde(tag = "kind", content = "content")]
 #[serde(rename_all = "camelCase")]
-pub(crate) enum Channel {
+pub enum Channel {
     Normal(NormalChannel),
 }
 
 #[tauri::command(async)]
-pub(crate) async fn load_channel(id: String, client: ClientState<'_>) -> TauriResult<Channel> {
+pub async fn load_channel(id: String, client: ClientState<'_>) -> TauriResult<Channel> {
     let talk = client.talk()?;
 
     let channel = talk
@@ -37,7 +37,7 @@ pub(crate) async fn load_channel(id: String, client: ClientState<'_>) -> TauriRe
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub(crate) struct Chatlog {
+pub struct Chatlog {
     log_id: String,
     prev_log_id: Option<String>,
 
@@ -70,7 +70,7 @@ impl From<talk_loco_client::talk::chat::Chatlog> for Chatlog {
 }
 
 #[tauri::command(async)]
-pub(crate) async fn channel_send_text(
+pub async fn channel_send_text(
     id: String,
     text: String,
     client: ClientState<'_>,
@@ -97,7 +97,7 @@ pub(crate) async fn channel_send_text(
 }
 
 #[tauri::command(async)]
-pub(crate) async fn channel_load_chat(
+pub async fn channel_load_chat(
     id: String,
     from_log_id: Option<String>,
     count: i64,
@@ -131,7 +131,7 @@ pub(crate) async fn channel_load_chat(
 }
 
 #[derive(Debug, Clone, Serialize)]
-pub(crate) struct ChannelMeta {
+pub struct ChannelMeta {
     #[serde(rename = "type")]
     meta_type: i32,
 

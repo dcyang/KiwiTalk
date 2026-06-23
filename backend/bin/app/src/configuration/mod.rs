@@ -9,11 +9,7 @@ use std::{
 };
 
 use anyhow::Context;
-use tauri::{
-    generate_handler,
-    plugin::{Builder, TauriPlugin},
-    Manager, Runtime, State,
-};
+use tauri::{AppHandle, Manager, Runtime, State};
 use tokio::task::spawn_blocking;
 
 use kiwi_talk_result::TauriResult;
@@ -35,17 +31,13 @@ impl Deref for ConfigPath {
 
 type ConfigPathState<'a> = State<'a, ConfigPath>;
 
-pub(super) async fn init_plugin<R: Runtime>(name: &'static str) -> anyhow::Result<TauriPlugin<R>> {
-    let config_path: ConfigPath = ConfigPath(get_system_info().data_dir.join("configuration.json"));
-
-    Ok(Builder::new(name)
-        .setup(|handle| {
-            handle.manage(config_path);
-
-            Ok(())
-        })
-        .invoke_handler(generate_handler![load, save])
-        .build())
+/// Manage the [`ConfigPath`] state used by the `load`/`save` commands.
+///
+/// The commands are registered on the application's main `invoke_handler`
+/// (see `main.rs`); this only sets up shared state.
+pub(super) fn setup<R: Runtime>(app: &AppHandle<R>) {
+    let config_path = ConfigPath(get_system_info().data_dir.join("configuration.json"));
+    app.manage(config_path);
 }
 
 #[tauri::command]

@@ -1,7 +1,8 @@
 use headless_talk::event::{
     channel::ChannelEvent as TalkChannelEvent, ClientEvent as TalkClientEvent,
 };
-use tauri::api::notification::Notification;
+use tauri::AppHandle;
+use tauri_plugin_notification::NotificationExt;
 use tokio::sync::mpsc;
 
 use crate::event::ChannelEvent;
@@ -10,10 +11,14 @@ use super::event::ClientEvent;
 
 type EventSender = mpsc::Sender<anyhow::Result<ClientEvent>>;
 
-pub(crate) async fn handle_event(event: TalkClientEvent, tx: EventSender) -> anyhow::Result<()> {
+pub(crate) async fn handle_event(
+    app: &AppHandle,
+    event: TalkClientEvent,
+    tx: EventSender,
+) -> anyhow::Result<()> {
     match event {
         TalkClientEvent::Channel { id, event } => {
-            handle_channel_event(id, event, tx).await?;
+            handle_channel_event(app, id, event, tx).await?;
         }
 
         TalkClientEvent::SwitchServer => {
@@ -31,6 +36,7 @@ pub(crate) async fn handle_event(event: TalkClientEvent, tx: EventSender) -> any
 }
 
 async fn handle_channel_event(
+    app: &AppHandle,
     id: i64,
     event: TalkChannelEvent,
     tx: EventSender,
@@ -48,7 +54,8 @@ async fn handle_channel_event(
                 .as_deref()
                 .unwrap_or("Unknown message");
 
-            Notification::new("chat")
+            app.notification()
+                .builder()
                 .title(user_nickname.as_deref().unwrap_or("KiwiTalk"))
                 .body(message)
                 .show()?;

@@ -1,4 +1,4 @@
-import { tauri } from '@tauri-apps/api';
+import { invoke } from '@tauri-apps/api/core';
 
 import {
   FriendsUpdateResult,
@@ -11,27 +11,27 @@ import {
 } from './_types';
 
 export function defaultLoginForm(): Promise<LoginDetailForm> {
-  return tauri.invoke('plugin:api|default_login_form');
+  return invoke('default_login_form');
 }
 
 export function logon(): Promise<boolean> {
-  return tauri.invoke('plugin:api|logon');
+  return invoke('logon');
 }
 
 export function autoLogin(): Promise<Response<boolean>> {
-  return tauri.invoke('plugin:api|auto_login');
+  return invoke('auto_login');
 }
 
 export function login(form: LoginForm, forced: boolean): Promise<Response<void>> {
-  return tauri.invoke('plugin:api|login', { form, forced });
+  return invoke('login', { form, forced });
 }
 
 export function logout(): Promise<boolean> {
-  return tauri.invoke('plugin:api|logout');
+  return invoke('logout');
 }
 
 export function requestPasscode(email: string, password: string): Promise<Response<void>> {
-  return tauri.invoke('plugin:api|request_passcode', {
+  return invoke('request_passcode', {
     email,
     password,
   });
@@ -43,7 +43,7 @@ export function registerDevice(
   password: string,
   permanent: boolean,
 ): Promise<Response<void>> {
-  return tauri.invoke('plugin:api|register_device', {
+  return invoke('register_device', {
     passcode,
     email,
     password,
@@ -52,15 +52,15 @@ export function registerDevice(
 }
 
 export function meProfile(): Promise<LogonProfile> {
-  return tauri.invoke('plugin:api|me_profile');
+  return invoke('me_profile');
 }
 
 export function friendProfile(id: string): Promise<UserProfile> {
-  return tauri.invoke('plugin:api|friend_profile', { id });
+  return invoke('friend_profile', { id });
 }
 
 export function updateFriends(friendIds: string[]): Promise<FriendsUpdateResult> {
-  return tauri.invoke('plugin:api|update_friends', { friendIds });
+  return invoke('update_friends', { friendIds });
 }
 
 export const loginWithResult = async (

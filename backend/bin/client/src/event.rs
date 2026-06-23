@@ -4,7 +4,7 @@ use crate::channel::{ChannelMeta, Chatlog};
 
 #[derive(Debug, Serialize)]
 #[serde(tag = "type", content = "content")]
-pub(crate) enum ClientEvent {
+pub enum ClientEvent {
     Channel { id: String, event: ChannelEvent },
 
     SwitchServer,
@@ -14,7 +14,7 @@ pub(crate) enum ClientEvent {
 
 #[derive(Debug, Serialize)]
 #[serde(tag = "type", content = "content")]
-pub(crate) enum ChannelEvent {
+pub enum ChannelEvent {
     Chat(Chatlog),
 
     #[serde(rename_all = "camelCase")]

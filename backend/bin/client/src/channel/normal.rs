@@ -8,7 +8,7 @@ use super::ChannelMeta;
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub(crate) struct NormalChannel {
+pub struct NormalChannel {
     users: Vec<(String, NormalChannelUser)>,
 
     metas: Vec<ChannelMeta>,
@@ -34,7 +34,7 @@ impl From<headless_talk::channel::normal::NormalChannel> for NormalChannel {
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub(crate) struct NormalChannelUser {
+pub struct NormalChannelUser {
     nickname: String,
 
     profile_url: String,
@@ -68,7 +68,7 @@ impl From<headless_talk::channel::normal::user::NormalChannelUser> for NormalCha
 }
 
 #[tauri::command(async)]
-pub(crate) async fn normal_channel_read_chat(
+pub async fn normal_channel_read_chat(
     id: String,
     log_id: String,
     client: ClientState<'_>,

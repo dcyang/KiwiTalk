@@ -39,7 +39,7 @@ pub struct MeProfile {
 }
 
 #[tauri::command]
-pub(super) async fn me_profile(
+pub async fn me_profile(
     cred: CredentialState<'_>,
     client: ClientState<'_>,
 ) -> TauriResult<MeProfile> {
@@ -76,7 +76,7 @@ pub(super) async fn me_profile(
 }
 
 #[tauri::command]
-pub(super) async fn friend_profile(
+pub async fn friend_profile(
     id: String,
     cred: CredentialState<'_>,
     client: ClientState<'_>,

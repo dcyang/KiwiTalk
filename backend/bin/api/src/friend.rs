@@ -10,7 +10,7 @@ use crate::{
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub(super) struct ListFriend {
+pub struct ListFriend {
     pub user_id: String,
 
     pub nickname: String,
@@ -25,13 +25,13 @@ pub(super) struct ListFriend {
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub(super) struct FriendsUpdate {
+pub struct FriendsUpdate {
     pub added: Vec<ListFriend>,
     pub removed_ids: Vec<String>,
 }
 
 #[tauri::command]
-pub(super) async fn update_friends(
+pub async fn update_friends(
     cred: CredentialState<'_>,
     client: ClientState<'_>,
     friend_ids: Vec<String>,
